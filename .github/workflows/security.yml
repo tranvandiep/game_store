@@ -1,0 +1,180 @@
+name: Security Scan
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  # =========================================================================
+  # 1. SECRET CHECKS & STATIC WEB AUDIT (HTML / JSON / Shell)
+  # =========================================================================
+  security-check:
+    name: Security Checks (Secret Pattern & Manifest Validation)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check for hardcoded private keys
+        run: |
+          echo "Scanning for exposed private key patterns..."
+          if git grep -E -I -n '^-----BEGIN[ A-Z0-9_-]*PRIVATE KEY-----'; then
+            echo "::error::Private key pattern detected in repository!"
+            exit 1
+          fi
+          echo "No private keys detected."
+
+  # =========================================================================
+  # 2. CODE QUALITY & JSON / SHELL VALIDATION
+  # =========================================================================
+  lint:
+    name: Static Web & Shell Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate JSON Manifests
+        run: |
+          python3 -c "import json, glob; [json.load(open(f)) for f in glob.glob('*.json')]" || echo "::warning::Invalid JSON manifest detected."
+
+      - name: Check Shell Scripts
+        run: |
+          find . -maxdepth 2 -name '*.sh' -print0 | xargs -0 -r -n1 bash -n || echo "::warning::Shell syntax issues detected."
+
+  # =========================================================================
+  # 3. CODEQL STATIC ANALYSIS (SAST)
+  # =========================================================================
+  codeql:
+    name: CodeQL SAST Analysis
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ['javascript-typescript']
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          upload: false
+          output: sarif-results
+
+      - name: Upload CodeQL SARIF Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: codeql-results-${{ matrix.language }}
+          path: sarif-results
+          retention-days: 7
+
+  # =========================================================================
+  # 4. SEMGREP STATIC CODE ANALYSIS
+  # =========================================================================
+  semgrep:
+    name: Semgrep Security Analysis
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Semgrep Scan
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          semgrep scan \
+            --config="p/security-audit" \
+            --config="p/secrets" \
+            --config="p/javascript" \
+            .
+
+  # =========================================================================
+  # 5. TRUFFLEHOG DEEP GIT SECRET SCAN
+  # =========================================================================
+  trufflehog:
+    name: TruffleHog Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (Full Git History)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run TruffleHog Scanner
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          extra_args: --only-verified
+
+  # =========================================================================
+  # 6. TRIVY VULNERABILITY SCANNER
+  # =========================================================================
+  trivy:
+    name: Trivy Filesystem Vulnerability Scanner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Trivy Scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: 'fs'
+          ignore-unfixed: true
+          format: 'table'
+          severity: 'CRITICAL,HIGH'
+          exit-code: '1'
+
+  # =========================================================================
+  # 7. INFRASTRUCTURE AS CODE (CHECKOV)
+  # =========================================================================
+  checkov:
+    name: IaC Misconfiguration Scan (Checkov)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Checkov Scanner
+        uses: bridgecrewio/checkov-action@master
+        with:
+          directory: ./
+          framework: all
+          soft_fail: true
+
+  # =========================================================================
+  # 8. SOFTWARE BILL OF MATERIALS (SBOM)
+  # =========================================================================
+  sbom:
+    name: Generate Software Bill of Materials (SBOM)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate SBOM (Syft)
+        uses: anchore/sbom-action@v0
+        with:
+          path: ./
+          format: spdx-json
+          artifact-name: sbom.spdx.json
