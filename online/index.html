@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kho Trò Chơi &amp; Thẻ Học – My Kiddy Play Zone</title>
-  <meta name="description" content="Kho trò chơi &amp; bộ thẻ học tương tác ReactJS chất lượng cao cho bé và gia đình trên My Kiddy." />
+  <title>My Kiddy – Kho Game & Flashcard ReactJS Giáo Dục</title>
   <link rel="icon" type="image/png" href="../icon.png" />
   <link rel="icon" type="image/x-icon" href="../favicon.ico" />
   <link rel="apple-touch-icon" href="../icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #6D28D9;
@@ -19,329 +18,97 @@
       --bg: #FFFBEB;
       --text: #1E293B;
       --font: 'Nunito', sans-serif;
-      --font-heading: 'Outfit', sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); }
     body {
-      background: linear-gradient(135deg, #FAF5FF 0%, #F5F3FF 30%, #EFF6FF 65%, #FFFDF5 100%);
-      background-attachment: fixed;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 35%, #EDE9FE 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 16px 16px 32px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    body::before, body::after {
-      content: "";
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(120px);
-      z-index: -1;
-      pointer-events: none;
-      opacity: 0.6;
-    }
-
-    body::before {
-      width: 550px;
-      height: 550px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(236, 72, 153, 0.15) 100%);
-      top: -100px;
-      left: -100px;
-      animation: floatOrb 20s ease-in-out infinite alternate;
-    }
-
-    body::after {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(99, 102, 241, 0.15) 100%);
-      top: 320px;
-      right: -100px;
-      animation: floatOrb 24s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(30px, 40px) scale(1.08); }
+      padding: 32px 16px;
     }
     .container {
-      max-width: 1140px;
+      max-width: 1040px;
       width: 100%;
       margin: 0 auto;
       flex: 1;
     }
-
-    /* ── MENU BAR ── */
-    .mykiddy-navbar {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      border-radius: 24px;
-      box-shadow: 0 10px 30px rgba(109, 40, 217, 0.08);
-      margin-bottom: 28px;
-      position: sticky;
-      top: 12px;
-      z-index: 100;
-    }
-    .nav-container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .nav-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.2);
-      object-fit: cover;
-    }
-    .nav-brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-    .nav-title {
-      font-family: var(--font-heading);
-      font-size: 20px;
-      font-weight: 900;
-      background: linear-gradient(135deg, #6D28D9 0%, #D946EF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      line-height: 1.15;
-    }
-    .nav-tagline {
-      font-size: 11px;
-      font-weight: 700;
-      color: #9333EA;
-      letter-spacing: 0.02em;
-    }
-    .nav-menu {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .nav-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 16px;
-      border-radius: 9999px;
-      font-size: 14px;
-      font-weight: 800;
-      color: #475569;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .nav-item:hover {
-      color: #6D28D9;
-      background: rgba(109, 40, 217, 0.08);
-      transform: translateY(-1px);
-    }
-    .nav-item.active {
-      background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
-      color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.35);
-    }
-    .btn-nav-app {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 18px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-      color: #FFFFFF;
-      font-size: 13.5px;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-nav-app:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.4);
-    }
-    .lang-switch-wrap {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(241, 245, 249, 0.95);
-      border: 1.5px solid #E2E8F0;
-      border-radius: 20px;
-      padding: 3px;
-      gap: 3px;
-      margin-left: 4px;
-      flex-shrink: 0;
-    }
-    .lang-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 12px;
-      border-radius: 16px;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #64748B;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-    .lang-pill:hover {
-      color: #6D28D9;
-      background: rgba(109, 40, 217, 0.08);
-    }
-    .lang-pill.active {
-      background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(109, 40, 217, 0.3);
-    }
-    .footer-badge-link {
-      display: inline-block;
-      transition: transform 0.2s ease;
-      line-height: 0;
-    }
-    .footer-badge-link:hover {
-      transform: translateY(-2px) scale(1.02);
-    }
-    .footer-badge-img {
-      height: 40px;
-      width: auto;
-      border-radius: 7px;
-      display: block;
-    }
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 8px;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .hamburger-bar {
-      width: 24px;
-      height: 3px;
-      background: #6D28D9;
-      border-radius: 3px;
-      transition: all 0.3s ease;
-    }
-
-    /* ── HEADER ── */
     header {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 2px solid #EDE9FE;
-      color: #6D28D9;
-      font-size: 13px;
-      font-weight: 800;
-      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.08);
-      margin-bottom: 14px;
+    .brand-logo {
+      font-size: 52px;
+      display: inline-block;
+      margin-bottom: 8px;
+      animation: bounce 2.5s infinite ease-in-out;
     }
     h1 {
-      font-family: var(--font-heading);
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 900;
-      background: linear-gradient(135deg, #4C1D95 0%, #7C3AED 50%, #D946EF 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #78350F;
       letter-spacing: -0.02em;
-      line-height: 1.25;
-      margin-bottom: 8px;
     }
     p.subtitle {
-      font-size: 16px;
-      font-weight: 600;
-      color: #64748B;
-      margin-top: 8px;
-      max-width: 720px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #92400E;
+      margin-top: 6px;
+      max-width: 620px;
       margin-left: auto;
       margin-right: auto;
-      line-height: 1.6;
+      line-height: 1.5;
     }
     .filters {
       display: flex;
       justify-content: center;
-      gap: 12px;
-      margin: 26px 0 36px;
+      gap: 10px;
+      margin: 24px 0 32px;
       flex-wrap: wrap;
     }
     .filter-btn {
-      padding: 11px 24px;
+      padding: 10px 22px;
       border-radius: 9999px;
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      border: 2px solid #FFFFFF;
       background: rgba(255, 255, 255, 0.9);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: #64748B;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: all 0.15s ease;
     }
     .filter-btn:hover {
       background: #FFFFFF;
-      color: #6D28D9;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.12);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
     }
     .filter-btn.active {
-      background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+      background: #6D28D9;
       border-color: #7C3AED;
       color: #FFFFFF;
-      box-shadow: 0 8px 24px rgba(109, 40, 217, 0.35);
-      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(109, 40, 217, 0.3);
     }
-
-    /* ── GAME GRID ── */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 26px;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
     }
     .card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 2.5px solid #FFFFFF;
-      border-radius: 30px;
-      box-shadow: 0 12px 32px rgba(109, 40, 217, 0.07);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(16px);
+      border: 3px solid #FFFFFF;
+      border-radius: 28px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 48px rgba(109, 40, 217, 0.14);
-      border-color: #EDE9FE;
+      transform: translateY(-5px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
     }
     .card-header {
       position: relative;
@@ -349,7 +116,7 @@
     }
     .thumbnail-box {
       width: 100%;
-      height: 160px;
+      height: 150px;
       border-radius: 20px;
       display: flex;
       align-items: center;
@@ -361,10 +128,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .card:hover .thumbnail-box img {
-      transform: scale(1.06);
     }
     .emoji-fallback {
       font-size: 58px;
@@ -398,7 +161,6 @@
       flex-direction: column;
     }
     .card-title {
-      font-family: var(--font-heading);
       font-size: 20px;
       font-weight: 900;
       color: #1E293B;
@@ -406,7 +168,7 @@
       margin-bottom: 6px;
     }
     .card-desc {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #64748B;
       line-height: 1.45;
@@ -441,284 +203,123 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 18px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      padding: 12px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      border: 2px solid #FDE68A;
+      border-bottom: 4px solid #B45309;
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 900;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+      transition: all 0.1s ease;
       cursor: pointer;
-      border: none;
     }
     .play-btn:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.45);
+      transform: translateY(-2px);
+      border-bottom-width: 5px;
     }
     .play-btn:active {
-      transform: translateY(1px);
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.2);
     }
     .zip-btn {
-      padding: 13px 16px;
-      border-radius: 9999px;
-      background: rgba(241, 245, 249, 0.95);
-      border: 1.5px solid #CBD5E1;
-      color: #475569;
-      font-size: 13.5px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: #F1F5F9;
+      border: 2px solid #CBD5E1;
+      border-bottom: 4px solid #94A3B8;
+      color: #334155;
+      font-size: 13px;
       font-weight: 800;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s ease;
+      transition: all 0.1s ease;
     }
     .zip-btn:hover {
-      background: #FFFFFF;
-      border-color: #6D28D9;
-      color: #6D28D9;
+      background: #E2E8F0;
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(109, 40, 217, 0.12);
     }
     .zip-btn:active {
-      transform: translateY(1px);
+      transform: translateY(3px);
+      border-bottom-width: 2px;
     }
-
-    /* ── FOOTER CHUẨN ── */
-    .mykiddy-footer {
-      margin-top: 56px;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 2px solid rgba(255, 255, 255, 0.8);
-      border-radius: 28px;
-      padding: 36px 28px 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      padding-top: 24px;
+      border-top: 2px solid rgba(255,255,255,0.7);
     }
-    .footer-top {
-      display: grid;
-      grid-template-columns: 2fr 1.2fr 1.2fr 1.4fr;
-      gap: 32px;
-      padding-bottom: 28px;
-      border-bottom: 1.5px solid rgba(148, 163, 184, 0.2);
-    }
-    .footer-logo-row {
+    .footer-legal-links {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .footer-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.2);
-    }
-    .footer-brand-name {
-      font-family: var(--font-heading);
-      font-size: 20px;
-      font-weight: 900;
-      color: #581C87;
-    }
-    .footer-brand-slogan {
-      font-size: 11px;
-      font-weight: 700;
-      color: #9333EA;
-    }
-    .footer-desc {
-      font-size: 13.5px;
-      color: #475569;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-    .footer-badges {
-      display: flex;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-    .safe-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      background: #EDE9FE;
-      color: #6D28D9;
-      padding: 4px 10px;
-      border-radius: 8px;
-    }
-    .footer-col-title {
-      font-family: var(--font-heading);
-      font-size: 15px;
-      font-weight: 900;
-      color: #1E293B;
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
-    }
-    .footer-list {
+      gap: 16px 24px;
+      margin: 14px 0 16px;
       list-style: none;
       padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
-    .footer-list a {
-      color: #475569;
+    .footer-legal-links a {
+      color: #6D28D9;
       text-decoration: none;
       font-size: 13.5px;
-      font-weight: 700;
-      transition: all 0.15s ease;
+      font-weight: 800;
+      transition: color 0.15s ease;
     }
-    .footer-list a:hover {
-      color: #7C3AED;
-      padding-left: 4px;
+    .footer-legal-links a:hover {
+      color: #4C1D95;
+      text-decoration: underline;
     }
-    .footer-app-intro {
-      font-size: 13px;
-      color: #64748B;
-      font-weight: 600;
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-    .footer-app-buttons {
+    .app-links {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
     }
     .app-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border-radius: 12px;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 14px;
       background: #1E293B;
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      transition: transform 0.15s ease;
     }
     .app-btn:hover {
-      background: #0F172A;
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-    }
-    .footer-bottom {
-      padding-top: 18px;
-      text-align: center;
     }
     .footer-copyright {
       font-size: 12.5px;
-      color: #64748B;
+      color: #94A3B8;
       font-weight: 700;
+      margin-top: 14px;
     }
-
     @keyframes bounce {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-8px); }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .footer-top {
-        grid-template-columns: 1fr 1fr;
-        gap: 24px;
-      }
-    }
-    @media (max-width: 768px) {
-      .nav-menu {
-        display: none;
-        position: absolute;
-        top: calc(100% + 8px);
-        left: 0;
-        right: 0;
-        background: rgba(255, 255, 255, 0.98);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 2px solid rgba(255, 255, 255, 0.9);
-        border-radius: 20px;
-        padding: 16px;
-        box-shadow: 0 16px 36px rgba(109, 40, 217, 0.15);
-        flex-direction: column;
-        gap: 12px;
-      }
-      .nav-menu.open {
-        display: flex;
-      }
-      .nav-links {
-        flex-direction: column;
-        width: 100%;
-        gap: 6px;
-      }
-      .nav-item {
-        width: 100%;
-        padding: 10px 16px;
-      }
-      .nav-toggle {
-        display: flex;
-      }
-      .btn-nav-app {
-        width: 100%;
-        justify-content: center;
-      }
-      .footer-top {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-
-    <!-- Unified Menu Bar -->
-    <nav class="mykiddy-navbar">
-      <div class="nav-container">
-        <a href="../index.html" class="nav-brand">
-          <img src="../icon.png" alt="My Kiddy Logo" class="nav-logo" onerror="this.style.display='none'" />
-          <div class="nav-brand-text">
-            <span class="nav-title">My Kiddy</span>
-            <span class="nav-tagline">Play Zone &amp; Safe Learning</span>
-          </div>
-        </a>
-
-        <button class="nav-toggle" id="navToggle" aria-label="Mở menu điều hướng" onclick="toggleNavMenu()">
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-          <span class="hamburger-bar"></span>
-        </button>
-
-        <div class="nav-menu" id="navMenu">
-          <ul class="nav-links">
-            <li><a href="../index.html" class="nav-item">🏠 Giới Thiệu</a></li>
-            <li><a href="./index.html" class="nav-item active">🎮 Trò Chơi (Game)</a></li>
-            <li><a href="../share.html" class="nav-item">📺 Kênh Youtube Bổ Ích</a></li>
-            <li><a href="../contact.html" class="nav-item">💌 Liên Hệ &amp; Góp Ý</a></li>
-          </ul>
-          <div class="lang-switch-wrap">
-            <a href="../games.html" class="lang-pill active" onclick="switchLang('vi')">🇻🇳 VI</a>
-            <a href="../en/games.html" class="lang-pill" onclick="switchLang('en')">🇬🇧 EN</a>
-          </div>
-          <div class="nav-cta">
-            <a href="https://play.google.com/store/apps/details?id=com.gozic.mykiddy" target="_blank" rel="noopener noreferrer" class="btn-nav-app">
-              <span>📲 Tải App</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Header -->
     <header>
-      <div class="header-badge">✨ KHÁM PHÁ &amp; CHƠI TƯƠNG TÁC MIỄN PHÍ</div>
-      <h1>Kho Trò Chơi &amp; Bộ Thẻ Học Trực Tuyến</h1>
-      <p class="subtitle">Thế giới trò chơi trí tuệ, phản xạ và bộ flashcard sinh động giúp bé vừa chơi vừa học hào hứng mỗi ngày.</p>
+      <div class="brand-logo">🎮</div>
+      <h1>My Kiddy Game Store & Play Zone</h1>
+      <p class="subtitle">Kho trò chơi & bộ thẻ học tương tác ReactJS chất lượng cao cho bé và gia đình. Bấm vào trò chơi để chơi thử trực tiếp trên trình duyệt!</p>
 
       <div class="filters">
-        <button class="filter-btn active" onclick="filterType('all', this)">🌈 Tất Cả (3)</button>
-        <button class="filter-btn" onclick="filterType('game', this)">🎮 Trò Chơi (3)</button>
-        <button class="filter-btn" onclick="filterType('flashcard', this)">🃏 Thẻ Học (0)</button>
+        <button class="filter-btn active" onclick="filterType('all', this)">Tất Cả (4)</button>
+        <button class="filter-btn" onclick="filterType('game', this)">Trò Chơi (4)</button>
+        <button class="filter-btn" onclick="filterType('flashcard', this)">Thẻ Học (0)</button>
       </div>
     </header>
 
@@ -825,86 +426,65 @@
         </div>
       </div>
     
-    </div>
 
-    <!-- Unified Footer -->
-    <footer class="mykiddy-footer">
-      <div class="footer-container">
-        <div class="footer-top">
-          <div class="footer-brand-col">
-            <div class="footer-logo-row">
-              <img src="../icon.png" alt="My Kiddy Logo" class="footer-logo" onerror="this.style.display='none'" />
-              <div>
-                <h3 class="footer-brand-name">My Kiddy</h3>
-                <span class="footer-brand-slogan">Play Zone &amp; Safe Learning</span>
-              </div>
-            </div>
-            <p class="footer-desc">
-              Hệ sinh thái số an toàn, giáo dục và lành mạnh hàng đầu cho trẻ em Việt Nam.
-              Đồng hành cùng cha mẹ xây dựng thói quen dùng thiết bị điều độ và kích thích tư duy sáng tạo cho bé.
-            </p>
-            <div class="footer-badges">
-              <span class="safe-badge">🛡️ COPPA &amp; GDPR-K Compliant</span>
-              <span class="safe-badge">✨ 100% Không Quảng Cáo Bẩn</span>
-            </div>
+      <div class="card" data-type="game" data-name="giải rubik 3d">
+        <div class="card-header">
+          <div class="thumbnail-box" style="background-color: #121218;">
+            <img src="https://mykiddy.net/thumbnails/rubik_solver.jpg" alt="Giải Rubik 3D" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span class="emoji-fallback" style="display:none;">🎮</span>
           </div>
-
-          <div class="footer-links-col">
-            <h4 class="footer-col-title">Khám Phá My Kiddy</h4>
-            <ul class="footer-list">
-              <li><a href="../index.html">🏠 Giới Thiệu Tính Năng</a></li>
-              <li><a href="./index.html">🎮 Kho Game &amp; Thẻ Học Trực Tuyến</a></li>
-              <li><a href="../share.html">📺 Danh Sách Kênh YouTube Bổ Ích</a></li>
-              <li><a href="../contact.html">💌 Hỗ Trợ &amp; Đóng Góp Ý Kiến</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-links-col">
-            <h4 class="footer-col-title">Chính Sách &amp; Pháp Lý</h4>
-            <ul class="footer-list">
-              <li><a href="../pages/privacy-policy.html">🔒 Chính Sách Bảo Mật</a></li>
-              <li><a href="../pages/terms-and-conditions-of-use.html">📜 Điều Khoản Sử Dụng</a></li>
-              <li><a href="../pages/licensed-application-end-user-license-agreement.html">📱 Thỏa Thuận Cấp Phép (EULA)</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-links-col">
-            <h4 class="footer-col-title">Tải Ứng Dụng Miễn Phí</h4>
-            <p class="footer-app-intro">Trải nghiệm ứng dụng đầy đủ trên điện thoại và máy tính bảng:</p>
-            <div class="footer-app-buttons">
-              <a href="https://play.google.com/store/apps/details?id=com.gozic.mykiddy" target="_blank" rel="noopener noreferrer" class="footer-badge-link" title="Tải trên Google Play">
-                <img src="https://khoahoc.tuvichanco.net/styles/theme20/images/client/google-play.svg" alt="Google Play" class="footer-badge-img" onerror="this.src='../assets/images/google-play.svg';" />
-              </a>
-              <a href="https://apps.apple.com/us/app/my-kiddy/id6801847363" target="_blank" rel="noopener noreferrer" class="footer-badge-link" title="Tải trên App Store">
-                <img src="https://khoahoc.tuvichanco.net/styles/theme20/images/client/app-store.svg" alt="App Store" class="footer-badge-img" onerror="this.src='../assets/images/app-store.svg';" />
-              </a>
-            </div>
+          <div class="badge-group">
+            <span class="type-badge" style="background: #FEF3C7; color: #92400E;">🎮 Web Game</span>
+            <span class="version-badge">v1</span>
           </div>
         </div>
 
-        <div class="footer-bottom">
-          <p class="footer-copyright">© 2026 My Kiddy Team. All rights reserved. Phát triển vì sự phát triển toàn diện và an toàn của trẻ em.</p>
+        <div class="card-body">
+          <h3 class="card-title">Giải Rubik 3D</h3>
+          <p class="card-desc">Khám phá, quét màu, tự xoay và giải mọi khối Rubik 3D từng bước trực quan sinh động!</p>
+          
+          <div class="card-meta">
+            <span class="meta-tag">🏷️ Puzzle & Logic</span>
+            <span class="meta-tag">👶 5 - 12 tuổi</span>
+            <span class="meta-tag">⚡ 1 - 4 Người chơi</span>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <a href="./games/rubik_solver/index.html" class="play-btn" title="Chơi trực tiếp trên trình duyệt">
+            <span>▶️ Chơi Thử Ngay</span>
+            <span class="arrow">➔</span>
+          </a>
+          <a href="../games/RUBIK_SOLVER.zip" class="zip-btn" title="Tải gói Zip nén" download>
+            <span>📦 Tải Zip</span>
+          </a>
         </div>
       </div>
+    
+    </div>
+
+    <footer>
+      <p style="font-size: 14px; font-weight: 800; color: #78350F;">Ứng dụng My Kiddy – Quản lý an toàn &amp; giáo dục toàn diện</p>
+      
+      <ul class="footer-legal-links">
+        <li><a href="../pages/privacy-policy.html">🔒 Chính Sách Bảo Mật</a></li>
+        <li><a href="../pages/terms-and-conditions-of-use.html">📜 Điều Khoản Sử Dụng</a></li>
+        <li><a href="../pages/licensed-application-end-user-license-agreement.html">📱 Thỏa Thuận Cấp Phép (EULA)</a></li>
+      </ul>
+
+      <div class="app-links">
+        <a href="https://play.google.com/store/apps/details?id=com.gozic.mykiddy" target="_blank" class="app-btn">
+          <span>🤖 Tải trên Google Play</span>
+        </a>
+        <a href="https://apps.apple.com/us/app/my-kiddy/id6801847363" target="_blank" class="app-btn">
+          <span>🍏 Tải trên App Store</span>
+        </a>
+      </div>
+
+      <p class="footer-copyright">© 2026 My Kiddy Team. All rights reserved.</p>
     </footer>
   </div>
 
   <script>
-    function toggleNavMenu() {
-      const menu = document.getElementById('navMenu');
-      const toggle = document.getElementById('navToggle');
-      if (menu && toggle) {
-        menu.classList.toggle('open');
-        toggle.classList.toggle('active');
-      }
-    }
-
-    function switchLang(lang) {
-      try {
-        localStorage.setItem('mykiddy_lang', lang);
-      } catch (e) {}
-    }
-
     function filterType(type, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
